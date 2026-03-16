@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Print FET - مساعد طباعة الجداول</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Outfit:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="glass-container">
+        <header>
+            <div class="header-top">
+                <div class="logo">
+                    <span class="icon">📚</span>
+                    <h1>Print <span class="accent">FET</span></h1>
+                </div>
+                <div class="header-actions">
+                    <button id="how-to-use-btn" class="icon-btn" title="كيفية الاستخدام">❓</button>
+                    <button id="designer-btn" class="icon-btn" title="المصمم">👤</button>
+                </div>
+            </div>
+            <p class="subtitle">المساعد الذكي لطباعة جداول التوقيت المدرسية</p>
+        </header>
+
+        <main>
+            <section class="institution-section card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                    <h2 style="margin: 0;"><span class="step-num">1</span> معلومات المؤسسة</h2>
+                </div>
+                <div class="input-grid">
+                    <div class="input-group">
+                        <label for="institution-province">الولاية</label>
+                        <input type="text" id="institution-province" placeholder="الولاية">
+                    </div>
+                    <div class="input-group">
+                        <label for="institution-municipality">البلدية</label>
+                        <input type="text" id="institution-municipality" placeholder="البلدية">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="institution-name">اسم المؤسسة</label>
+                    <input type="text" id="institution-name" placeholder="أدخل اسم المؤسسة هنا...">
+                </div>
+                <div class="input-grid">
+                    <div class="input-group">
+                        <label for="academic-year">السنة الدراسية</label>
+                        <input type="text" id="academic-year" placeholder="2025/2026">
+                    </div>
+                    <div class="input-group">
+                        <label for="director-name">اسم المدير</label>
+                        <input type="text" id="director-name" placeholder="السيد المدير">
+                    </div>
+                </div>
+            </section>
+
+            <section class="import-section card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                    <h2 style="margin: 0;"><span class="step-num">2</span> بوابة الاستيراد الذكي</h2>
+                    <button id="reset-data-btn" class="btn btn-reset"
+                        style="padding: 5px 12px; font-size: 0.8rem;">تفريغ البيانات 🗑️</button>
+                </div>
+                <div class="file-info" style="margin-bottom: 15px;">
+                    <label id="universal-label">الملف المختار: <span class="placeholder">لم يتم اختيار
+                            ملف</span></label>
+                </div>
+                <div class="drop-zone" id="universal-drop" style="margin-bottom: 20px;">
+                    <div class="dz-icon">🚀</div>
+                    <div class="dz-text">اسحب ملف <span class="accent">SUBGROUPS.XML</span> هنا</div>
+                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 5px;">يدعم حصراً ملف <span
+                            style="font-weight: bold; color: var(--primary);">SUBGROUPS.XML</span></p>
+                    <input type="file" id="universal-file" accept=".xml" hidden>
+                    <div class="status" id="universal-status">جاهز لاستقبال ملف XML</div>
+                </div>
+            </section>
+
+            <section class="reports-section card">
+                <h2><span class="step-num">3</span> طباعة التقارير</h2>
+                <div class="reports-grid">
+                    <div class="report-action">
+                        <button id="print-teachers-btn" class="secondary-btn compact" disabled>👨‍🏫 جداول
+                            الأساتذة</button>
+                    </div>
+                    <div class="report-action">
+                        <button id="print-classes-btn" class="secondary-btn compact" disabled>🏫 جداول الأقسام</button>
+                    </div>
+                    <div class="report-action">
+                        <button id="print-rooms-btn" class="secondary-btn compact" disabled>🚪 جداول الحجرات</button>
+                    </div>
+                    <div class="report-action">
+                        <button id="print-stats-btn" class="secondary-btn compact" disabled>📊 جدول الإحصائيات</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Global actions removed in favor of card-specific buttons -->
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Print FET - نظام إدارة الوقت المدرسي</p>
+        </footer>
+    </div>
+
+    <!-- Modals -->
+    <div id="modal-overlay" class="modal-overlay">
+        <!-- How to Use Modal -->
+        <div id="how-to-use-modal" class="modal-card">
+            <div class="modal-header">
+                <h3>📖 كيفية الاستخدام</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body text-right">
+                <ol>
+                    <li>قم بإنشاء جدول التوقيت باستخدام برنامج <b>FET</b>.</li>
+                    <li>اذهب إلى مجلد النتائج (results) وابحث عن ملف <b>SUBGROUPS.XML</b>.</li>
+                    <li>قم بسحب هذا الملف وإسقاطه في "بوابة الاستيراد الذكي" في البرنامج.</li>
+                    <li>املأ معلومات المؤسسة (الولاية، البلدية، اسم المؤسسة).</li>
+                    <li>اختر نوع التقرير الذي تريد طباعته من الأسفل.</li>
+                </ol>
+                <div class="alert-info"
+                    style="margin-top: 15px; background: #e8f4fd; padding: 10px; border-radius: 8px; font-size: 0.9rem;">
+                    💡 <b>ملاحظة:</b> البرنامج يدعم استخراج كافة البيانات (أساتذة، أقسام، حجرات، وإحصائيات) من ملف الـ
+                    XML الخاص بالأفواج فقط.
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="primary-btn close-modal-btn">حسناً، فهمت</button>
+            </div>
+        </div>
+
+        <!-- Designer Modal -->
+        <div id="designer-modal" class="modal-card" style="display: none;">
+            <div class="modal-header">
+                <h3>👤 عن المصمم</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="designer-info">
+                    <div class="dz-icon" style="font-size: 4rem;">🎨</div>
+                    <h4 style="font-size: 1.4rem; color: var(--primary);">المبتكر والمصمم</h4>
+                    <p style="margin: 10px 0; font-weight: bold; font-size: 1.1rem;">العربي جلال</p>
+                    <p style="color: var(--text-muted);">مطور حلول برمجية للقطاع التربوي</p>
+                    <div style="margin-top: 20px; padding: 15px; background: #f9f9f9; border-radius: 12px;">
+                        <p>📧 للتواصل: <a href="mailto:lardja86@gmail.com"
+                                style="color: var(--primary); text-decoration: none; font-weight: bold;">lardja86@gmail.com</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>
